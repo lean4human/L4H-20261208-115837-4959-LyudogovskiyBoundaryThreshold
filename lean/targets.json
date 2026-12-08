@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-115837-4959-LyudogovskiyBoundaryThreshold",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $G_n$ have all integer partitions of $n$ as vertices. Two distinct partitions are adjacent if one is obtained from the other by transferring one unit from one part to a different part (allowing a new part, omitting a zero remainder and reordering). Let $d(\\lambda)$ be the largest cardinality of a clique of $G_n$ containing $\\lambda$, minus one. Define the exact simplex layer and the layer threshold by\n$$L_r(n)=\\{\\lambda\\vdash n:d(\\lambda)=r\\},\\qquad \\tau(r)=\\min\\{n\\ge1:L_r(n)\\ne\\varnothing\\}.$$\nThe phase boundary $\\partial_{r,r+1}(n)$ consists of the endpoints of all edges between $L_r(n)$ and $L_{r+1}(n)$. Problem 6.3 asks to determine\n$$\\tau_{\\partial}(r)=\\min\\{n\\ge1:\\partial_{r,r+1}(n)\\ne\\varnothing\\},$$\nwhenever the defining set is nonempty, and in particular whether $\\tau_{\\partial}(r)=\\tau(r+1)$ for every $r\\ge1$.\n\nProve the complete answer: for every $r\\ge1$ both minima are attained and\n$$\\tau_{\\partial}(r)=\\tau(r+1)=1+\\frac{(r+1)(r+2)}2.$$\nFor $r=0$, show that the defining set for $\\tau_{\\partial}(0)$ is empty, so the boundary threshold is undefined under Definition 4.5.",
+          "title": "Boundary thresholds in the partition graph (Lyudogovskiy, Problem 6.3)",
+          "value": "The common minimum determines exactly when each layer of local clique dimension at least two first appears in direct contact with the preceding exact layer. The formula gives the boundary threshold throughout its domain."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，设 $G_n$ 的顶点为 $n$ 的所有整数分拆。若一个分拆可由另一个分拆把一个部件中的一个单位转移至另一部件（允许产生新部件，略去变为零的部件，并重新排序）得到，且二者不同，则两顶点相邻。记 $d(\\lambda)$ 为 $G_n$ 中包含 $\\lambda$ 的最大团的顶点数减一。定义精确单纯形层及层阈值\n$$L_r(n)=\\{\\lambda\\vdash n:d(\\lambda)=r\\},\\qquad \\tau(r)=\\min\\{n\\ge1:L_r(n)\\ne\\varnothing\\}.$$\n相边界 $\\partial_{r,r+1}(n)$ 由连接 $L_r(n)$ 与 $L_{r+1}(n)$ 的所有边的端点组成。问题 6.3 要求在定义集合非空时确定\n$$\\tau_{\\partial}(r)=\\min\\{n\\ge1:\\partial_{r,r+1}(n)\\ne\\varnothing\\},$$\n尤其问对所有 $r\\ge1$ 是否有 $\\tau_{\\partial}(r)=\\tau(r+1)$。\n\n证明完整答案：对每个 $r\\ge1$，两个最小值均能取到，且\n$$\\tau_{\\partial}(r)=\\tau(r+1)=1+\\frac{(r+1)(r+2)}2.$$\n当 $r=0$ 时，证明 $\\tau_{\\partial}(0)$ 的定义集合为空，故按定义 4.5 该边界阈值无定义。",
+          "title": "整数分拆图的边界阈值（Lyudogovskiy，问题 6.3）",
+          "value": "共同的最小规模确定每个局部团维数至少为二的单纯形层何时首次出现并与前一精确层直接相接。公式确定定义域内的全部边界阈值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Fedor B. Lyudogovskiy"
+        ],
+        "locator": "arXiv:2603.23228v1, §6, Problem 6.3 (Boundary thresholds), printed p. 12; identical equality question in §5.5, Problem 5.4, p. 10. Definitions 2.1–2.5 (p. 3), Proposition 4.3 and Definition 4.5 (p. 7).",
+        "path": "README.md",
+        "prior_credit": "Lyudogovskiy posed Problems 5.4 and 6.3 and computed the boundary thresholds for r=1,…,6 up to n=30. Proposition 4.3 identifies boundary nonemptiness with an interface edge. At the cited TrureTuring commit, boundary_result proves the full positive-r formula, threshold_result proves the corresponding exact layer threshold, and the zero case follows from clique_le_local applied to a two-vertex clique.",
+        "revision": "f63a830e658afb25060597102cee0fee16c668dd",
+        "sha256": "6ec8b21e7ff17e65c303d5331fba1545d1ad1ae85170cb696a2beabb7949a879"
+      },
+      "state": "preparing",
+      "target_digest": "48c8f3761ba1b0fd1a7d4c4977ccc9060c861510b78c5f3574917a53b50526f4"
+    }
+  }
 }
