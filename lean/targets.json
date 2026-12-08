@@ -24,6 +24,30 @@
           "value": "共同的最小规模确定每个局部团维数至少为二的单纯形层何时首次出现并与前一精确层直接相接。公式确定定义域内的全部边界阈值。"
         }
       },
+      "review": {
+        "boundary_cases": "A transfer may create or remove a part. Local dimension zero excludes adjacency, so the empty boundary at zero follows without assigning a numeric minimum.",
+        "correspondence": {
+          "conclusion": "The threshold at zero is undefined. For every positive r, the exact boundary and layer r+1 both first occur at 1+(r+1)(r+2)/2.",
+          "correspondence": "Proposition 4.3 converts boundary nonemptiness to the existence of an interface edge. The two IsLeast assertions yield the common value with attainment and universal minimality. Empty boundarySizes at zero represents Definition 4.5 at an empty defining set.",
+          "definitions": "The source graph uses integer partitions and unit transfers. The largest clique through a vertex determines its local simplex dimension. Phase boundaries consist of endpoints of transfers between consecutive exact layers.",
+          "hypotheses": "The partition size is any positive integer and the lower layer index is any nonnegative integer. The common-minimum assertion applies at each positive lower layer index.",
+          "reviewer": "site-review-fOI7dGlZSi46bj44jJ8ausjsj5A_cVbI5GGGLXkz2Lk",
+          "scope": "The target answers all of Problem 6.3 and the repeated equality in 5.4. The exact layer formula in 6.1 and staircase family in 6.2 are companion results. Problem 6.4 asks further interface questions.",
+          "source_statement": "Fedor B. Lyudogovskiy, arXiv:2603.23228v1, Problem 6.3, printed p. 12, with the same equality in Problem 5.4, p. 10. Definition 4.5, p. 7, defines the threshold when its defining set is nonempty."
+        },
+        "dependencies": "Definitions 2.1, 2.2, 2.4, 2.5 and 4.5 and Proposition 4.3 establish the correspondence with the frozen statement. At TrureTuring 319003fd4fb142c40fd66dcc33ac1295944461b1, boundary_result and threshold_result establish the minima and clique_le_local gives the zero case. The adapter compiles against the frozen target.",
+        "domains": "Natural numbers with positive n and nonnegative r, and all native integer partitions with multiplicities. Positive r has two least sizes and zero is treated explicitly.",
+        "evidence": {
+          "audit_sha256": "be6c33079a3a7bc97a83e68c09b6461cd60bcd08921da96a91525cc608953cbe",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b3e5acef63c520a9400d803a50c9c4fb5296bfde8bfe4159108e73260c44325b"
+        },
+        "nonvacuity": "For each positive r the target requires actual edges and higher-layer vertices at the common size. The case r=1 yields a minimum of 4.",
+        "preparer": "site-publication-f63a830e658afb25060597102cee0fee16c668dd",
+        "reviewer": "site-review-fOI7dGlZSi46bj44jJ8ausjsj5A_cVbI5GGGLXkz2Lk",
+        "source_sha256": "6ec8b21e7ff17e65c303d5331fba1545d1ad1ae85170cb696a2beabb7949a879",
+        "target_digest": "48c8f3761ba1b0fd1a7d4c4977ccc9060c861510b78c5f3574917a53b50526f4"
+      },
       "source": {
         "authors": [
           "Fedor B. Lyudogovskiy"
@@ -34,7 +58,7 @@
         "revision": "f63a830e658afb25060597102cee0fee16c668dd",
         "sha256": "6ec8b21e7ff17e65c303d5331fba1545d1ad1ae85170cb696a2beabb7949a879"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "48c8f3761ba1b0fd1a7d4c4977ccc9060c861510b78c5f3574917a53b50526f4"
     }
   }
