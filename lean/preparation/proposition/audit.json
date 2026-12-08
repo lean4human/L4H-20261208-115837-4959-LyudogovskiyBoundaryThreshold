@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The recipient may be a virtual zero and a zero donor remainder is deleted. Two positive slots can have the same size as long as their occurrences are distinct.",
+      "clause": "partition-graph",
+      "conclusion": "The symmetric relation is precisely the source unit-transfer adjacency.",
+      "definitions": "The multiset s contains the unaffected parts. The displayed slots transfer from a+1 to b and record the resulting a and b+1. The multiset forgets order while preserving multiplicity.",
+      "dependencies": "The graph is introduced in §2, p. 3. Proposition 3.1, p. 4 explicitly uses both a new row and a transfer between two parts of equal size.",
+      "hypotheses": "The donor is positive. The distinct partition check excludes loops. The size constraints of Nat.Partition preserve n.",
+      "nonvacuity": "At n=4 the move from (4) to (3,1) has a virtual zero recipient. Its reverse merges the singleton into the part of size three.",
+      "quantifiers": "Every relevant n is positive and both vertices are unrestricted partitions of that same n.",
+      "scope_and_credit": "The graph convention is Lyudogovskiy’s. Mathlib supplies positive-part multisets and the loopless symmetric graph type.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton {p} always contributes dimension zero and ensures the family through p is nonempty.",
+      "clause": "local-dimension-and-exact-layer",
+      "conclusion": "The supremum is the maximum simplex dimension through p and the layer contains precisely the vertices of that dimension.",
+      "definitions": "boundaryCliques enumerates all subsets of the finite vertex set that are cliques. The supremum uses the clique cardinality minus one over the cliques through p.",
+      "dependencies": "Definitions 2.1, 2.2 and 2.4 give the local dimension, exact layers and least size in the paper.",
+      "hypotheses": "Only cliques containing p enter its dimension. boundaryLayer filters by equality to r.",
+      "nonvacuity": "Each endpoint of a transfer edge belongs to a clique of cardinality two and has dimension at least one.",
+      "quantifiers": "The dimension is defined for each vertex and the layer for each natural r.",
+      "scope_and_credit": "The same local dimension and exact layers are used in Problems 6.1 and 6.2, which ask different questions about them.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With r=0 either endpoint in the zero layer would contradict the dimension lower bound of one supplied by the edge.",
+      "clause": "interface-edge",
+      "conclusion": "The defining set for the minimum agrees with the positive sizes with a nonempty phase boundary.",
+      "definitions": "The source takes the endpoints of crossing edges as the phase boundary. A size appears in boundarySizes exactly when such an edge exists.",
+      "dependencies": "Definition 2.5 and Proposition 4.3 identify boundary nonemptiness with interface-edge existence.",
+      "hypotheses": "The endpoint dimensions are r and r+1 exactly and the edge is an actual transfer.",
+      "nonvacuity": "At r=1 the edge from (4) to (3,1) crosses the exact layers at n=4.",
+      "quantifiers": "For each lower dimension r, membership ranges over all positive sizes and existentially over both endpoints at that size.",
+      "scope_and_credit": "This is the existence predicate in Problem 6.3. Problem 6.4 separately asks about interface geometry and the dimension jump on arbitrary edges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r=1 the shared minimum is 4. The positive-r clause is paired with a separate zero case.",
+      "clause": "positive-minima",
+      "conclusion": "Both defining sets attain the stated value and contain no smaller member. Thus their minima are equal and Problem 6.3 has the explicit value sought.",
+      "definitions": "boundaryLayerSizes uses nonemptiness of the exact higher layer and boundaryTriangular (r+1) is (r+1)(r+2)/2.",
+      "dependencies": "Problem 6.3 requests the value and equality. Problem 5.4 repeats the equality and Table 3 checks r=1 through 6. Conjecture 5.1 supplies the earlier layer formula conjecture.",
+      "hypotheses": "All r≥1 are covered with the literal graph. No bound on n or on the shape of a partition enters the proposition.",
+      "nonvacuity": "boundary_result constructs witnesses for the boundary at each rank. threshold_result supplies the witness for the exact higher layer.",
+      "quantifiers": "The assertion includes all positive lower dimensions. Each IsLeast compares its witness with every admissible positive size.",
+      "scope_and_credit": "Lyudogovskiy posed the questions. TrureTuring PR #35043 records the subsequent formal settlement of the boundary claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the unique partition is isolated. At n≥2 Proposition 3.1 gives an empty zero layer.",
+      "clause": "zero-dimension",
+      "conclusion": "The boundary threshold at zero is undefined under the source’s partial-minimum convention.",
+      "definitions": "The empty set states that no size has a transfer edge from dimension zero to dimension one.",
+      "dependencies": "Definition 4.5 defines a threshold on a nonempty size set. Proposition 3.1, Definition 2.1 and Proposition 4.3 give this case.",
+      "hypotheses": "For every distinct adjacent pair, the two vertices form a two-element clique through each endpoint.",
+      "nonvacuity": "The universal exclusion follows directly from clique monotonicity for each putative boundary edge.",
+      "quantifiers": "The zero clause covers every positive partition size.",
+      "scope_and_credit": "The clause spells out the zero case of the domain of the function requested in Problem 6.3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b3e5acef63c520a9400d803a50c9c4fb5296bfde8bfe4159108e73260c44325b",
+  "repository": "lean4human/L4H-20261208-115837-4959-LyudogovskiyBoundaryThreshold",
+  "reviewer_operation": "site-review-fOI7dGlZSi46bj44jJ8ausjsj5A_cVbI5GGGLXkz2Lk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed arXiv v1 manuscript states the full boundary-threshold problem in 6.3 and repeats its equality subquestion in 5.4. The frozen target represents the transfer graph of §2 on all positive sizes and keeps the exact layer definition. Proposition 4.3 makes the interface-edge predicate equivalent to boundary nonemptiness. For every positive r the two least-element statements determine the requested value and equality, including witnesses and exclusion of every smaller size. At r=0 the defining set is empty, as is consistent with Proposition 3.1 and the partial definition of the minimum. The original author and later formal proof are credited at their respective fixed sources.",
+  "source_digest": "6ec8b21e7ff17e65c303d5331fba1545d1ad1ae85170cb696a2beabb7949a879",
+  "target_id": "proposition"
+}

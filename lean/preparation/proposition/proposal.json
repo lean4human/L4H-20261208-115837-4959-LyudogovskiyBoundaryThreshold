@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $G_n$ have all integer partitions of $n$ as vertices. Two distinct partitions are adjacent if one is obtained from the other by transferring one unit from one part to a different part (allowing a new part, omitting a zero remainder and reordering).",
+      "id": "partition-graph",
+      "lean_fragment": "def boundaryUnitTransfer {n : ℕ} (p q : Nat.Partition n) : Prop :=\n  p ≠ q ∧ ∃ (s : Multiset ℕ) (a b : ℕ),\n    p.parts = {a + 1} + boundaryPart b + s ∧\n    q.parts = boundaryPart a + {b + 1} + s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "minus one. Define the exact simplex layer and the layer threshold by",
+      "id": "local-dimension-and-exact-layer",
+      "lean_fragment": "noncomputable def boundaryLocalDimension {n : ℕ} (p : Nat.Partition n) : ℕ :=\n  ((boundaryCliques n).filter (p ∈ ·)).sup (fun s => s.card - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The phase boundary $\\partial_{r,r+1}(n)$ consists of the endpoints of all edges between $L_r(n)$ and $L_{r+1}(n)$.",
+      "id": "interface-edge",
+      "lean_fragment": "def boundarySizes (r : ℕ) : Set ℕ :=\n  {n | 0 < n ∧ ∃ p q : Nat.Partition n,\n    (boundaryGraph n).Adj p q ∧\n    boundaryLocalDimension p = r ∧ boundaryLocalDimension q = r + 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\tau_{\\partial}(r)=\\tau(r+1)=1+\\frac{(r+1)(r+2)}2",
+      "id": "positive-minima",
+      "lean_fragment": "∀ r : ℕ, 1 ≤ r →\n    IsLeast (boundarySizes r) (boundaryTriangular (r + 1) + 1) ∧\n    IsLeast (boundaryLayerSizes (r + 1)) (boundaryTriangular (r + 1) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $r=0$, show that the defining set for $\\tau_{\\partial}(0)$ is empty",
+      "id": "zero-dimension",
+      "lean_fragment": "boundarySizes 0 = ∅ ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f63a830e658afb25060597102cee0fee16c668dd",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target gives the shared least positive size for the boundary and the higher layer for every positive lower dimension. It also records the empty size set at zero.",
+      "credit": "Fedor B. Lyudogovskiy posed Problem 6.3 and its equality subquestion in Problem 5.4 in arXiv:2603.23228v1, dated 24 March 2026. The paper computes the first six positive boundary thresholds. TrureTuring issue #34731 and merged PR #35043 record the later formal resolution.",
+      "motivation": "For each local clique dimension, the boundary records the first transfer between two consecutive exact layers. Lyudogovskiy asks whether each higher layer first occurs in contact with its predecessor.",
+      "statement": "For each positive integer $n$, let $G_n$ have all integer partitions of $n$ as vertices. Two distinct partitions are adjacent if one is obtained from the other by transferring one unit from one part to a different part (allowing a new part, omitting a zero remainder and reordering). Let $d(\\lambda)$ be the largest cardinality of a clique of $G_n$ containing $\\lambda$, minus one. Define the exact simplex layer and the layer threshold by\n$$L_r(n)=\\{\\lambda\\vdash n:d(\\lambda)=r\\},\\qquad \\tau(r)=\\min\\{n\\ge1:L_r(n)\\ne\\varnothing\\}.$$\nThe phase boundary $\\partial_{r,r+1}(n)$ consists of the endpoints of all edges between $L_r(n)$ and $L_{r+1}(n)$. Problem 6.3 asks to determine\n$$\\tau_{\\partial}(r)=\\min\\{n\\ge1:\\partial_{r,r+1}(n)\\ne\\varnothing\\},$$\nwhenever the defining set is nonempty, and in particular whether $\\tau_{\\partial}(r)=\\tau(r+1)$ for every $r\\ge1$.\n\nProve the complete answer: for every $r\\ge1$ both minima are attained and\n$$\\tau_{\\partial}(r)=\\tau(r+1)=1+\\frac{(r+1)(r+2)}2.$$\nFor $r=0$, show that the defining set for $\\tau_{\\partial}(0)$ is empty, so the boundary threshold is undefined under Definition 4.5.",
+      "title": "Boundary thresholds in the partition graph (Lyudogovskiy, Problem 6.3)"
+    },
+    "zh": {
+      "contribution": "冻结目标给出所有正下层维数的边界和较高层共同的最小正整数规模，并明确零维时定义集合为空。",
+      "credit": "Fedor B. Lyudogovskiy 于 2026 年 3 月 24 日在 arXiv:2603.23228v1 提出第 6.3 问，第 5.4 问提出其中的等式子问。论文计算了前六个正维边界阈值。TrureTuring 议题 #34731 和已合并的 PR #35043 记录后续形式化解答。",
+      "motivation": "相边界记录整数分拆图中两个相邻精确维数层之间的单位转移。Lyudogovskiy 询问每个较高层首次出现时是否已与前一层相接。",
+      "statement": "对每个正整数 $n$，设 $G_n$ 的顶点为 $n$ 的所有整数分拆。若一个分拆可由另一个分拆把一个部件中的一个单位转移至另一部件（允许产生新部件，略去变为零的部件，并重新排序）得到，且二者不同，则两顶点相邻。记 $d(\\lambda)$ 为 $G_n$ 中包含 $\\lambda$ 的最大团的顶点数减一。定义精确单纯形层及层阈值\n$$L_r(n)=\\{\\lambda\\vdash n:d(\\lambda)=r\\},\\qquad \\tau(r)=\\min\\{n\\ge1:L_r(n)\\ne\\varnothing\\}.$$\n相边界 $\\partial_{r,r+1}(n)$ 由连接 $L_r(n)$ 与 $L_{r+1}(n)$ 的所有边的端点组成。问题 6.3 要求在定义集合非空时确定\n$$\\tau_{\\partial}(r)=\\min\\{n\\ge1:\\partial_{r,r+1}(n)\\ne\\varnothing\\},$$\n尤其问对所有 $r\\ge1$ 是否有 $\\tau_{\\partial}(r)=\\tau(r+1)$。\n\n证明完整答案：对每个 $r\\ge1$，两个最小值均能取到，且\n$$\\tau_{\\partial}(r)=\\tau(r+1)=1+\\frac{(r+1)(r+2)}2.$$\n当 $r=0$ 时，证明 $\\tau_{\\partial}(0)$ 的定义集合为空，故按定义 4.5 该边界阈值无定义。",
+      "title": "整数分拆图的边界阈值（Lyudogovskiy，问题 6.3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-115837-4959-LyudogovskiyBoundaryThreshold",
+  "review_scope": {
+    "boundary_cases": "A transfer may create or remove a part. Local dimension zero excludes adjacency, so the empty boundary at zero follows without assigning a numeric minimum.",
+    "correspondence": {
+      "conclusion": "The threshold at zero is undefined. For every positive r, the exact boundary and layer r+1 both first occur at 1+(r+1)(r+2)/2.",
+      "correspondence": "Proposition 4.3 converts boundary nonemptiness to the existence of an interface edge. The two IsLeast assertions yield the common value with attainment and universal minimality. Empty boundarySizes at zero represents Definition 4.5 at an empty defining set.",
+      "definitions": "The source graph uses integer partitions and unit transfers. The largest clique through a vertex determines its local simplex dimension. Phase boundaries consist of endpoints of transfers between consecutive exact layers.",
+      "hypotheses": "The partition size is any positive integer and the lower layer index is any nonnegative integer. The common-minimum assertion applies at each positive lower layer index.",
+      "reviewer": "site-review-fOI7dGlZSi46bj44jJ8ausjsj5A_cVbI5GGGLXkz2Lk",
+      "scope": "The target answers all of Problem 6.3 and the repeated equality in 5.4. The exact layer formula in 6.1 and staircase family in 6.2 are companion results. Problem 6.4 asks further interface questions.",
+      "source_statement": "Fedor B. Lyudogovskiy, arXiv:2603.23228v1, Problem 6.3, printed p. 12, with the same equality in Problem 5.4, p. 10. Definition 4.5, p. 7, defines the threshold when its defining set is nonempty."
+    },
+    "dependencies": "Definitions 2.1, 2.2, 2.4, 2.5 and 4.5 and Proposition 4.3 establish the correspondence with the frozen statement. At TrureTuring 319003fd4fb142c40fd66dcc33ac1295944461b1, boundary_result and threshold_result establish the minima and clique_le_local gives the zero case. The adapter compiles against the frozen target.",
+    "domains": "Natural numbers with positive n and nonnegative r, and all native integer partitions with multiplicities. Positive r has two least sizes and zero is treated explicitly.",
+    "nonvacuity": "For each positive r the target requires actual edges and higher-layer vertices at the common size. The case r=1 yields a minimum of 4.",
+    "preparer": "site-publication-f63a830e658afb25060597102cee0fee16c668dd",
+    "reviewer": "site-review-fOI7dGlZSi46bj44jJ8ausjsj5A_cVbI5GGGLXkz2Lk",
+    "source_sha256": "6ec8b21e7ff17e65c303d5331fba1545d1ad1ae85170cb696a2beabb7949a879",
+    "target_digest": "48c8f3761ba1b0fd1a7d4c4977ccc9060c861510b78c5f3574917a53b50526f4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fedor B. Lyudogovskiy"
+    ],
+    "locator": "arXiv:2603.23228v1, §6, Problem 6.3 (Boundary thresholds), printed p. 12; identical equality question in §5.5, Problem 5.4, p. 10. Definitions 2.1–2.5 (p. 3), Proposition 4.3 and Definition 4.5 (p. 7).",
+    "path": "README.md",
+    "prior_credit": "Lyudogovskiy posed Problems 5.4 and 6.3 and computed the boundary thresholds for r=1,…,6 up to n=30. Proposition 4.3 identifies boundary nonemptiness with an interface edge. At the cited TrureTuring commit, boundary_result proves the full positive-r formula, threshold_result proves the corresponding exact layer threshold, and the zero case follows from clique_le_local applied to a two-vertex clique.",
+    "revision": "f63a830e658afb25060597102cee0fee16c668dd",
+    "sha256": "6ec8b21e7ff17e65c303d5331fba1545d1ad1ae85170cb696a2beabb7949a879"
+  },
+  "source_digest": "6ec8b21e7ff17e65c303d5331fba1545d1ad1ae85170cb696a2beabb7949a879",
+  "sources": {
+    "README.md": {
+      "sha256": "6ec8b21e7ff17e65c303d5331fba1545d1ad1ae85170cb696a2beabb7949a879"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.Partition.YoungDiagram\nimport Mathlib.Combinatorics.SimpleGraph.Clique\nimport Mathlib.Data.Finset.Powerset\n\n/-- A zero-sized part is omitted. -/\ndef boundaryPart (k : ℕ) : Multiset ℕ := if k = 0 then 0 else {k}\n\n/-- Transfer one unit between distinct part occurrences, permitting a new part. -/\ndef boundaryUnitTransfer {n : ℕ} (p q : Nat.Partition n) : Prop :=\n  p ≠ q ∧ ∃ (s : Multiset ℕ) (a b : ℕ),\n    p.parts = {a + 1} + boundaryPart b + s ∧\n    q.parts = boundaryPart a + {b + 1} + s\n\nprivate theorem boundaryTransferSymm {n : ℕ} {p q : Nat.Partition n}\n    (h : boundaryUnitTransfer p q) : boundaryUnitTransfer q p := by\n  obtain ⟨hne, s, a, b, hp, hq⟩ := h\n  refine ⟨hne.symm, s, b, a, ?_, ?_⟩\n  · simpa [add_comm, add_left_comm, add_assoc] using hq\n  · simpa [add_comm, add_left_comm, add_assoc] using hp\n\n/-- The partition graph on all native integer partitions of n. -/\ndef boundaryGraph (n : ℕ) : SimpleGraph (Nat.Partition n) where\n  Adj := boundaryUnitTransfer\n  symm := ⟨fun _ _ h => boundaryTransferSymm h⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\n/-- All finite cliques in the partition graph. -/\nnoncomputable def boundaryCliques (n : ℕ) : Finset (Finset (Nat.Partition n)) := by\n  classical\n  exact Finset.univ.powerset.filter (fun s => (boundaryGraph n).IsClique (s : Set (Nat.Partition n)))\n\n/-- Largest cardinality of a clique containing p, minus one. -/\nnoncomputable def boundaryLocalDimension {n : ℕ} (p : Nat.Partition n) : ℕ :=\n  ((boundaryCliques n).filter (p ∈ ·)).sup (fun s => s.card - 1)\n\n/-- Exact local simplex layer. -/\nnoncomputable def boundaryLayer (r n : ℕ) : Finset (Nat.Partition n) :=\n  Finset.univ.filter (fun p => boundaryLocalDimension p = r)\n\n/-- Positive sizes at which the exact layer appears. -/\ndef boundaryLayerSizes (r : ℕ) : Set ℕ :=\n  {n | 0 < n ∧ (boundaryLayer r n).Nonempty}\n\n/-- Positive sizes having a transfer edge between consecutive exact layers. -/\ndef boundarySizes (r : ℕ) : Set ℕ :=\n  {n | 0 < n ∧ ∃ p q : Nat.Partition n,\n    (boundaryGraph n).Adj p q ∧\n    boundaryLocalDimension p = r ∧ boundaryLocalDimension q = r + 1}\n\ndef boundaryTriangular (r : ℕ) : ℕ := r * (r + 1) / 2\n\n/-- Problem 6.3, including the empty defining set at zero and the explicit\ncommon minimum for every positive lower dimension. -/\ndef wishpool_target_prop : Prop :=\n  boundarySizes 0 = ∅ ∧\n  ∀ r : ℕ, 1 ≤ r →\n    IsLeast (boundarySizes r) (boundaryTriangular (r + 1) + 1) ∧\n    IsLeast (boundaryLayerSizes (r + 1)) (boundaryTriangular (r + 1) + 1)\n",
+    "state": "preparing",
+    "target_digest": "48c8f3761ba1b0fd1a7d4c4977ccc9060c861510b78c5f3574917a53b50526f4"
+  },
+  "target_id": "proposition"
+}
